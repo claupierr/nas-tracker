@@ -1,0 +1,36 @@
+[Unit]
+Description=Tracker : carte et analyse des activités sportives (port 8101)
+Documentation=https://github.com/claupierr/nas-tracker
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/data
+
+[Service]
+Type=simple
+User=pc
+Group=pc
+UMask=0007
+WorkingDirectory=/srv/data/server/tracker
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/miniconda3/bin/python -m uvicorn principal:app --app-dir /srv/data/server/tracker/serveur --host 0.0.0.0 --port 8101 --no-server-header
+Restart=on-failure
+RestartSec=10
+# Clé API personnelle Garmin : /var/lib/tracker/secrets.json (dossier créé par systemd, pc, 700)
+StateDirectory=tracker
+StateDirectoryMode=0700
+# Durcissement : système en lecture seule sauf data/ du projet et /var/lib/tracker
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/data/server/tracker/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

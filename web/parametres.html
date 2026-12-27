@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Paramètres – Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/pages/parametres.js"></script>
+</head>
+<body class="page-parametres">
+  <div class="mise-en-page">
+    <header class="barre">
+      <a class="bouton" href="./"><span aria-hidden="true">←</span> Retour à Tracker</a>
+      <h1 class="titre-page">Paramètres</h1>
+    </header>
+    <main id="parametres" class="parametres">
+      <div class="onglets" role="tablist" aria-label="Paramètres">
+        <button type="button" role="tab" aria-controls="p-donnees" aria-selected="true">Données</button>
+        <button type="button" role="tab" aria-controls="p-categories" aria-selected="false" tabindex="-1">Catégories</button>
+        <button type="button" role="tab" aria-controls="p-application" aria-selected="false" tabindex="-1">Application</button>
+      </div>
+      <div class="contenu">
+        <div id="p-donnees" role="tabpanel"></div>
+        <div id="p-categories" role="tabpanel" hidden></div>
+        <div id="p-application" role="tabpanel" hidden></div>
+      </div>
+    </main>
+  </div>
+  <div id="message" class="message" role="status" popover="manual"></div>
+</body>
+</html>

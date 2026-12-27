@@ -1,0 +1,16 @@
+# Démarrer : docker compose up -d        Mettre à jour : git pull && docker compose up -d --build
+services:
+  tracker:
+    build: .
+    image: tracker:local
+    container_name: tracker
+    restart: unless-stopped
+    ports:
+      # Le premier nombre est le port de l'adresse du site. Tracker n'a pas de mot de passe : réseau privé seulement.
+      # Pour n'y accéder que depuis cet ordinateur : "127.0.0.1:8101:8101"
+      - "8101:8101"
+    volumes:
+      - donnees:/app/data
+
+volumes:
+  donnees:

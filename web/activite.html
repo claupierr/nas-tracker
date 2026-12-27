@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Activité – Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/maplibre-gl/maplibre-gl.js" defer></script>
+  <script type="module" src="js/pages/activite.js"></script>
+</head>
+<body class="page-activite">
+  <div class="mise-en-page">
+    <header class="barre">
+      <a class="bouton" href="./"><span aria-hidden="true">←</span> Retour aux traces</a>
+      <!-- outils du profil et du zoom ; sur téléphone, déplacés dans l'en-tête de l'activité et la barre du profil (Rétablir : bouton de la carte) -->
+      <div id="a-outils" class="outils-activite">
+        <div id="a-abscisse" class="segments petits" role="group" aria-label="Abscisse du profil"></div>
+        <button id="a-sync" class="bouton petit bouton-picto" type="button" aria-pressed="true" aria-label="Zoom synchronisé"
+                title="Zoom synchronisé : la carte et le profil montrent la même portion"></button>
+      </div>
+    </header>
+    <main id="a-fiche" class="fiche">
+      <section class="entete-activite" aria-live="polite">
+        <a class="retour-court seulement-telephone" href="./" aria-label="Retour aux traces" title="Retour aux traces">←</a>
+        <div class="ligne-type">
+          <p id="a-type" class="categorie"></p>
+          <button id="a-editer-type" class="icone petite" type="button" aria-expanded="false" aria-controls="a-reclasser"
+                  aria-label="Modifier l’activité (type, rognage)" title="Modifier l’activité (type, rognage)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>
+          </button>
+        </div>
+        <div id="a-reclasser" class="reclasser" hidden></div>
+        <h1 id="a-nom">Chargement</h1>
+        <button id="a-stats" class="bouton petit seulement-telephone" type="button" aria-expanded="false"
+                aria-controls="a-details">Stats</button>
+      </section>
+      <section id="a-details" class="details-activite" aria-label="Statistiques de l’activité">
+        <p id="a-date" class="date"></p>
+        <p id="a-portion" class="portion" hidden>Portion affichée</p>
+        <dl id="a-kpi" class="faits"></dl>
+        <p id="a-actions" class="actions-activite"></p>
+      </section>
+      <section id="a-analyse" class="analyse">
+        <button id="a-panneau" class="poignee-panneau" type="button" aria-controls="a-kpi"
+                title="Replier ou déplier le panneau des statistiques"><span aria-hidden="true">‹</span></button>
+        <div id="a-zone-carte" class="zone-carte">
+          <div id="a-carte" class="carte"></div>
+          <div id="a-coloration" class="coloration"></div>
+        </div>
+        <div id="a-zone-profil" class="zone-profil">
+          <div id="a-poignee-profil" class="poignee" role="separator" aria-orientation="horizontal" tabindex="0"
+               aria-label="Hauteur du profil (flèches haut et bas)"></div>
+          <div class="barre-profil">
+            <button id="a-replier-profil" class="titre-table" type="button" aria-expanded="true" aria-controls="a-corps-profil">
+              <span>Profil</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+            </button>
+            <div id="a-commandes" class="commandes-profil"></div>
+          </div>
+          <div id="a-corps-profil" class="cadre-profil">
+            <canvas id="a-profil" class="profil" aria-label="Profil de l'activité"></canvas>
+            <div id="a-bulle" class="bulle-profil survol" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="message" class="message" role="status" popover="manual"></div>
+</body>
+</html>

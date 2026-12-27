@@ -1,0 +1,6 @@
+{
+  "name": "maplibre-gl",
+  "version": "5.24.0",
+  "license": "BSD-3-Clause",
+  "description": "Copie de la distribution (dist/maplibre-gl.js, .css) ; ce fichier permet à Grype d'identifier la version."
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Heatmap – Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/maplibre-gl/maplibre-gl.js" defer></script>
+  <script type="module" src="js/pages/heatmap.js"></script>
+</head>
+<body class="page-heatmap">
+  <div class="mise-en-page">
+    <header class="barre">
+      <a class="marque" href="./"><span class="balise" aria-hidden="true"></span>Tracker</a>
+      <nav class="onglets-page" aria-label="Pages">
+        <a href="./">Traces</a><a href="heatmap.html" aria-current="page">Heatmap</a><a href="tableau.html">Stats</a><a href="carnet.html">Entretien</a>
+      </nav>
+    </header>
+
+    <main id="carte" class="carte" aria-label="Carte des passages"></main>
+  </div>
+
+  <div id="message" class="message" role="status" popover="manual"></div>
+</body>
+</html>

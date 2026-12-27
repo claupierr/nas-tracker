@@ -1,0 +1,10 @@
+[Unit]
+Description=Tracker : sauvegarde de la base chaque jeudi à 03:30
+
+[Timer]
+OnCalendar=Thu *-*-* 03:30:00
+# Serveur éteint à l'heure prévue : sauvegarde au démarrage suivant
+Persistent=true
+
+[Install]
+WantedBy=timers.target

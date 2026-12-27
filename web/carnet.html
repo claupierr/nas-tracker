@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Entretien – Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/maplibre-gl/maplibre-gl.js" defer></script>
+  <script type="module" src="js/pages/carnet.js"></script>
+</head>
+<body class="page-carnet">
+  <div class="mise-en-page">
+    <header class="barre">
+      <a class="marque" href="./"><span class="balise" aria-hidden="true"></span>Tracker</a>
+      <nav class="onglets-page" aria-label="Pages">
+        <a href="./">Traces</a><a href="heatmap.html">Heatmap</a><a href="tableau.html">Stats</a><a href="carnet.html" aria-current="page">Entretien</a>
+      </nav>
+    </header>
+    <main class="carnet">
+      <div class="commandes-tableau">
+        <p class="aide">Usage cumulé des activités du groupe, de la mise en place au retrait (ou à aujourd’hui). Une activité
+          compte dans un seul groupe : ceux qui ont des zones d’abord, puis les autres, dans l’ordre du carnet.</p>
+        <button id="c-ajouter" class="bouton principal" type="button">Ajouter un composant</button>
+      </div>
+      <div id="c-contenu"></div>
+    </main>
+  </div>
+  <dialog id="d-composant" class="fenetre petite" aria-labelledby="titre-composant">
+    <header>
+      <h2 id="titre-composant">Composant</h2>
+      <button type="button" class="icone" data-fermer aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="contenu"></div>
+  </dialog>
+  <dialog id="d-zones" class="fenetre grande" aria-labelledby="titre-zones">
+    <header>
+      <h2 id="titre-zones">Zones</h2>
+      <button type="button" class="icone" data-fermer aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="contenu contenu-zones"></div>
+  </dialog>
+  <div id="message" class="message" role="status" popover="manual"></div>
+</body>
+</html>

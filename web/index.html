@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Traces – Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="vendor/maplibre-gl/maplibre-gl.js" defer></script>
+  <script type="module" src="js/pages/traces.js"></script>
+</head>
+<body class="accueil">
+  <div class="mise-en-page">
+    <header class="barre">
+      <a class="marque" href="./"><span class="balise" aria-hidden="true"></span>Tracker</a>
+      <nav class="onglets-page" aria-label="Pages">
+        <a href="./" aria-current="page">Traces</a><a href="heatmap.html">Heatmap</a><a href="tableau.html">Stats</a><a href="carnet.html">Entretien</a>
+      </nav>
+      <dl class="kpi" aria-live="polite">
+        <div><dt id="kpi-nombre-libelle">activités</dt><dd id="kpi-nombre">0</dd></div>
+        <div><dt>distance</dt><dd id="kpi-distance">0 km</dd></div>
+        <div><dt>durée</dt><dd id="kpi-duree">0 min</dd></div>
+        <div><dt>dénivelé +</dt><dd id="kpi-denivele">0 m</dd></div>
+      </dl>
+      <div class="actions">
+        <label class="bascule" title="Séances de natation en piscine (sans trace GPS)">
+          <input id="c-piscine" type="checkbox"><span>Piscine</span>
+        </label>
+        <button id="b-maj" class="bouton bouton-picto" type="button" title="Importer les nouvelles activités"
+                aria-label="Importer les nouvelles activités"></button>
+        <a id="b-parametres" class="bouton bouton-picto" href="parametres.html" title="Paramètres" aria-label="Paramètres"></a>
+      </div>
+    </header>
+
+    <main id="carte" class="carte" aria-label="Carte des traces"></main>
+
+    <section id="panneau-table" class="panneau-table" aria-label="Activités sélectionnées">
+      <div id="poignee" class="poignee" role="separator" aria-orientation="horizontal" tabindex="0"
+           aria-label="Hauteur de la table (flèches haut et bas)"></div>
+      <button id="b-replier" class="titre-table" type="button" aria-expanded="true" aria-controls="defilement">
+        <span>Activités</span><span id="nombre-table" class="compte">0</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+      </button>
+      <div id="defilement" class="defilement">
+        <table id="table">
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="message" class="message" role="status" popover="manual"></div>
+</body>
+</html>

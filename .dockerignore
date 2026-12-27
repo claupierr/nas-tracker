@@ -1,0 +1,15 @@
+# Rien de personnel ni d'inutile dans l'image : données, réglages locaux, historique git, tests, documentation
+.git
+.gitignore
+.env
+**/.env
+.venv
+data
+systemd
+tests
+**/__pycache__
+**/*.bak-*
+*.md
+notes.txt
+Dockerfile
+docker-compose.yml
