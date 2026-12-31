@@ -289,6 +289,9 @@ body.accueil, body.page-heatmap, body.page-activite { height: var(--hauteur-util
 .bloc-filtres .types { padding: 4px 0 4px 24px; gap: 4px; }
 .bloc-filtres .type { padding: 1px 9px; font-size: 0.8rem; }
 .bloc-filtres select { padding: 3px 6px; }
+/* Attribution vide (changement de fond) : invisible mais à sa place. MapLibre l'ôte de la page, et les blocs au-dessus sautent sous le pointeur. */
+.maplibregl-ctrl-bottom-right > .maplibregl-ctrl-attrib.maplibregl-attrib-empty { display: block; visibility: hidden; box-sizing: content-box; min-height: 20px;
+  margin: 10px; padding-block: 2px; }
 .bloc-fonds { padding: 4px; border-radius: 999px; }
 .bloc-fonds:has(.reglages-fond) { border-radius: var(--forme-l); }
 .boutons-fonds { display: flex; gap: 2px; }
